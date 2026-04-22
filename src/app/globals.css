@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════
+   SplitSmart AI — "Neo-Brutalist" Design System
+   A high-contrast, bold, and tactile UI system.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Neo-Brutalist Semantic Colors ── */
+  --color-neo-yellow: var(--accent-yellow);
+  --color-neo-sage: var(--accent-sage);
+  --color-brand: var(--accent-yellow);
+  --color-danger: var(--accent-danger);
+  --color-success: var(--accent-success);
+  --color-accent: var(--accent-sage);
+
+  /* ── Surfaces ── */
+  --color-canvas: var(--canvas);
+  --color-raised: var(--raised);
+  
+  /* ── Text & Borders ── */
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-invert: var(--ink-invert);
+  --color-ink-on-brand: var(--ink-on-brand);
+
+  /* ── Radii (Geometric) ── */
+  --radius-card: 0px;
+  --radius-button: 0px; 
+  
+  /* ── Shadows (Hard Offset) ── */
+  --shadow-neo-sm: 2px 2px 0px 0px var(--ink);
+  --shadow-neo-md: 4px 4px 0px 0px var(--ink);
+  --shadow-neo-lg: 8px 8px 0px 0px var(--ink);
+
+  /* ── Fonts ── */
+  --font-cabinet: 'Cabinet Grotesk', 'Manrope', sans-serif;
+  --font-satoshi: 'Satoshi', 'Manrope', sans-serif;
+}
+
+:root {
+  /* Premium Neo-Brutalist Palette (Light) - Warm & High Energy */
+  --canvas: #fcfaf2;       /* Warm Parchment */
+  --raised: #ffffff;       
+  --ink: #1a1a1a;          /* Rich Black */
+  --ink-muted: #6b6b6b;    
+  --ink-invert: #ffffff;   
+  --ink-on-brand: #1a1a1a; 
+  
+  /* Vibrants */
+  --accent-yellow: #ffde59; /* Sunshade Yellow */
+  --accent-sage: #00bf63;   /* Emerald Green */
+  --accent-danger: #ff5757; /* Radical Red */
+  --accent-success: #00bf63; 
+}
+
+.dark {
+  /* Premium Neo-Brutalist Palette (Dark) - Deep & Crisp */
+  --canvas: #0c0c0c;       /* Pitch Black */
+  --raised: #141414;       /* Dark Gray */
+  --ink: #fcfaf2;          /* Warm Parchment (High Contrast) */
+  --ink-muted: #a3a3a3;    
+  --ink-invert: #1a1a1a;   
+  --ink-on-brand: #1a1a1a; /* Keep it black on yellow even in dark mode */
+  
+  /* Dark Mode Accents */
+  --accent-yellow: #ffde59; 
+  --accent-sage: #00bf63;   
+  --accent-danger: #ff5757; 
+  --accent-success: #00bf63; 
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Base & Neo Utilities
+   ═══════════════════════════════════════════════════════════════════ */
+
+html {
+  background-color: var(--canvas);
+  color: var(--ink);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+body {
+  font-family: var(--font-satoshi);
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-cabinet);
+  letter-spacing: -0.02em;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(rgba(0,0,0,0.15) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+.dark .dot-pattern {
+  background-image: radial-gradient(rgba(255,255,255,0.1) 1.5px, transparent 1.5px);
+}
+
+/* Neo-Brutalist Push Button Effect */
+.neo-push-button {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0px 0px var(--ink);
+  position: relative;
+  cursor: pointer;
+}
+
+.neo-push-button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px var(--ink);
+}
+
+.neo-push-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px var(--ink);
+}
+
+.card-neo {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0px 0px var(--ink);
+  background: var(--raised);
+}
+
+.card-neo-lg {
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0px 0px var(--ink);
+  background: var(--raised);
+}
+
+/* Specific to SplitSmart */
+.mesh-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--canvas);
+}
